@@ -5078,7 +5078,18 @@ h1, h2, h3, .h1, .h2, .h3 { text-wrap: balance; }
    CSS-only (transform/opacity/stroke-dashoffset); one 6s master cycle per
    plate, staggered per column so the row breathes. Reduced motion rests every
    plate at its end state. */
-.pillar-plates { display: block; width: min(1180px, 94%); height: auto; margin: clamp(10px, 2.6vh, 26px) auto 0; }
+.pillar-plates { display: block; width: min(1180px, 94%); height: auto; margin: 0 auto clamp(12px, 2.6vh, 28px); }
+.pil1-xh { opacity: 0; animation: pil1xh 6s linear infinite; }
+@keyframes pil1xh { 0%, 26% { opacity: 0; } 32%, 92% { opacity: .9; } 100% { opacity: 0; } }
+.pil2-blink { animation: pil2blink 1.2s steps(1, end) infinite; }
+@keyframes pil2blink { 0%, 55% { opacity: 1; } 56%, 100% { opacity: .15; } }
+.pil3-tail { opacity: 0; animation: pil3tail 6s linear infinite; }
+@keyframes pil3tail { 0%, 30% { opacity: 0; } 36%, 92% { opacity: 1; } 100% { opacity: 0; } }
+.pil4-sweep { opacity: 0; animation: pil4sweep 6s linear infinite; }
+@keyframes pil4sweep { 0%, 6% { opacity: 0; transform: translateX(64px); } 9% { opacity: .45; } 16% { opacity: .45; transform: translateX(92px); } 18%, 100% { opacity: 0; transform: translateX(92px); } }
+.pil4-xh { opacity: 0; animation: pil4pop 6s linear infinite; }
+.pil4-lc { opacity: 0; animation: pil4tc 6s linear infinite; }
+.pil4-lg { opacity: 0; animation: pil4tg 6s linear infinite; }
 .pil__plate { fill: var(--ink-2); stroke: var(--rule); }
 .pil--2 > *, .pil--3 > *, .pil--4 > * { will-change: auto; }
 .pil--2 use, .pil--2 *, .pil--2 { }
@@ -5171,6 +5182,12 @@ h1, h2, h3, .h1, .h2, .h3 { text-wrap: balance; }
   .pil4-brk, .pil4-tag { opacity: 1; }
   .pil4-tc { opacity: 1; }
   .pil4-tg { opacity: .4; }
+  .pil1-xh { opacity: .9; }
+  .pil2-blink { opacity: 1; }
+  .pil3-tail { opacity: 1; }
+  .pil4-sweep { opacity: 0; transform: translateX(92px); }
+  .pil4-xh, .pil4-lc { opacity: 1; }
+  .pil4-lg { opacity: .4; }
 }
 
 /* modality thumbnails: the quiz bank's illustrative SVGs, same dark plate and
