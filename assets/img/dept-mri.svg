@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 160">
+  <rect width="320" height="160" rx="14" fill="#131a30"/>
+  <!-- scanner body -->
+  <rect x="52" y="26" width="216" height="108" rx="22" fill="#1b2340" stroke="#2a3357" stroke-width="3"/>
+  <!-- bore -->
+  <circle cx="160" cy="80" r="38" fill="#0b0e1a" stroke="#6c8cff" stroke-width="4"/>
+  <circle cx="160" cy="80" r="24" fill="#10152a"/>
+  <circle cx="160" cy="80" r="24" fill="none" stroke="#6c8cff" stroke-width="2" opacity="0.45"/>
+  <!-- patient table sliding out -->
+  <rect x="158" y="74" width="128" height="12" rx="6" fill="#2a3357"/>
+  <rect x="252" y="64" width="16" height="32" rx="5" fill="#3a4570"/>
+  <!-- subtle field lines -->
+  <path d="M96 44 q10 12 0 24 M84 40 q14 16 0 32" fill="none" stroke="#6c8cff" stroke-width="2" opacity="0.35" stroke-linecap="round"/>
+</svg>

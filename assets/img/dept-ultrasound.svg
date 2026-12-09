@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 160">
+  <rect width="320" height="160" rx="14" fill="#131a30"/>
+  <!-- transducer probe -->
+  <rect x="138" y="14" width="44" height="40" rx="12" fill="#2a3357" stroke="#6c8cff" stroke-width="3"/>
+  <rect x="152" y="52" width="16" height="12" rx="4" fill="#6c8cff"/>
+  <!-- sector fan -->
+  <path d="M160 64 L106 146 L214 146 Z" fill="#6c8cff" opacity="0.16"/>
+  <path d="M160 64 L106 146 L214 146 Z" fill="none" stroke="#6c8cff" stroke-width="2" opacity="0.5"/>
+  <!-- speckle -->
+  <circle cx="150" cy="100" r="4" fill="#eef1ff" opacity="0.85"/>
+  <circle cx="173" cy="112" r="3" fill="#eef1ff" opacity="0.7"/>
+  <circle cx="139" cy="120" r="3" fill="#eef1ff" opacity="0.6"/>
+  <circle cx="166" cy="132" r="2.5" fill="#eef1ff" opacity="0.55"/>
+  <circle cx="186" cy="126" r="2" fill="#eef1ff" opacity="0.5"/>
+  <circle cx="158" cy="90" r="2" fill="#eef1ff" opacity="0.5"/>
+</svg>

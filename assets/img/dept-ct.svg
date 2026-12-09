@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 160">
+  <rect width="320" height="160" rx="14" fill="#131a30"/>
+  <!-- body contour -->
+  <ellipse cx="160" cy="80" rx="72" ry="56" fill="#2a3357"/>
+  <ellipse cx="160" cy="80" rx="72" ry="56" fill="none" stroke="#3a4570" stroke-width="2"/>
+  <!-- lung fields -->
+  <ellipse cx="128" cy="76" rx="26" ry="34" fill="#0b0e1a"/>
+  <ellipse cx="192" cy="76" rx="26" ry="34" fill="#0b0e1a"/>
+  <!-- mediastinum / heart -->
+  <ellipse cx="160" cy="90" rx="17" ry="19" fill="#dfe6ff" opacity="0.9"/>
+  <!-- aorta -->
+  <circle cx="160" cy="70" r="6" fill="#dfe6ff"/>
+  <!-- vertebral body -->
+  <circle cx="160" cy="124" r="9" fill="#dfe6ff"/>
+  <rect x="156" y="128" width="8" height="10" rx="3" fill="#dfe6ff"/>
+</svg>

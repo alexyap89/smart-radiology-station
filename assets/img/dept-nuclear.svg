@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 160">
+  <defs>
+    <radialGradient id="hot" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff3c4"/>
+      <stop offset="35%" stop-color="#f2a900"/>
+      <stop offset="70%" stop-color="#ff5d73" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#ff5d73" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="320" height="160" rx="14" fill="#131a30"/>
+  <!-- body silhouette -->
+  <g fill="#2a3357">
+    <circle cx="160" cy="34" r="15"/>
+    <path d="M160 50 c-26 0 -40 14 -42 34 l-4 40 c-1 10 4 16 12 16 l8 0 4 22 20 0 4 -22 8 0 c8 0 13 -6 12 -16 l-4 -40 c-2 -20 -16 -34 -42 -34 z"/>
+    <rect x="112" y="60" width="12" height="52" rx="6"/>
+    <rect x="196" y="60" width="12" height="52" rx="6"/>
+  </g>
+  <!-- metabolic hot spots -->
+  <circle cx="150" cy="78" r="20" fill="url(#hot)"/>
+  <circle cx="172" cy="98" r="15" fill="url(#hot)"/>
+  <circle cx="160" cy="34" r="10" fill="url(#hot)" opacity="0.7"/>
+</svg>

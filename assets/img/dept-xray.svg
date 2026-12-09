@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 160">
+  <rect width="320" height="160" rx="14" fill="#0a0d18"/>
+  <g stroke="#dfe6ff" stroke-linecap="round" fill="none">
+    <!-- forearm: radius + ulna -->
+    <path d="M151 154 L151 102" stroke-width="11"/>
+    <path d="M171 154 L171 102" stroke-width="11"/>
+    <!-- carpals -->
+    <g stroke-width="0" fill="#dfe6ff">
+      <circle cx="150" cy="95" r="6"/><circle cx="162" cy="97" r="6"/><circle cx="174" cy="95" r="6"/>
+      <circle cx="156" cy="86" r="5.5"/><circle cx="168" cy="86" r="5.5"/>
+    </g>
+    <!-- metacarpals (tighter fan) -->
+    <g stroke-width="7.5">
+      <path d="M156 90 L147 60"/>
+      <path d="M160 90 L158 54"/>
+      <path d="M164 90 L169 58"/>
+      <path d="M168 90 L180 64"/>
+      <path d="M151 93 L137 81"/>
+    </g>
+    <!-- phalanges (upright, middle longest) -->
+    <g stroke-width="6.5">
+      <path d="M147 60 L145 47 M145 47 L143 36"/>
+      <path d="M158 54 L157 40 M157 40 L156 26"/>
+      <path d="M169 58 L171 45 M171 45 L173 34"/>
+      <path d="M180 64 L184 53 M184 53 L187 44"/>
+      <path d="M137 81 L129 72"/>
+    </g>
+  </g>
+</svg>

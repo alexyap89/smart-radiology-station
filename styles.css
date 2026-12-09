@@ -5074,6 +5074,15 @@ h1, h2, h3, .h1, .h2, .h3 { text-wrap: balance; }
   .steps__item.is-live i { width: 26px; }
 }
 
+/* modality thumbnails: the quiz bank's illustrative SVGs, same dark plate and
+   line-art language; contain-fit so nothing is cropped */
+.dept__thumb {
+  display: block; width: 100%; height: clamp(44px, 8vh, 72px);
+  object-fit: contain; opacity: .92;
+  border-bottom: 1px solid var(--rule); padding-bottom: 6px; margin-bottom: 2px;
+}
+@media (max-height: 820px) { .dept__thumb { height: clamp(34px, 6vh, 52px); } }
+
 /* department + modalities scene: six typographic cards; the three that carry
    the load get the cyan rule. Copy sourced from the station deck's old intro
    (git 921c5db), so nothing here is invented. */
