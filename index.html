@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Smart Radiology — Is there a fracture?</title>
-<link rel="stylesheet" href="styles.css?v=20261208257000">
+<link rel="stylesheet" href="styles.css?v=20261208258000">
 <script type="importmap">
 {"imports":{"three":"./assets/vendor/three.module.js","cannon-es":"./assets/vendor/cannon-es.js"}}
 </script>
@@ -72,6 +72,75 @@
     <section class="screen screen--transition" id="s-transition" aria-labelledby="transition-line">
       <div class="transition">
         <p class="transition__line" id="transition-line">To treat patients better and faster,<br>we have to image them better and faster:<br>see better &middot; scan faster &middot; prepare better &middot; detect earlier.</p>
+        <svg class="pillars" viewBox="0 0 1280 176" role="img" aria-label="Four animated vignettes, left to right: a wrist image sharpening under a cyan focus ring; an MRI gantry with a table passing three times, faster each pass, as a tally climbs; a level face relaxing into a calm smile as a six-tick preparation cue lights; and a cyan reticle locking a faint nodule with a day-0 tag, ahead of a later clinical marker on a micro-timeline.">
+          <defs>
+            <g id="wristArt" stroke="#dfe6ff" stroke-linecap="round" fill="none">
+              <path d="M58 148 L104 100" stroke-width="10"/><path d="M82 156 L124 112" stroke-width="10"/>
+              <g fill="#dfe6ff" stroke="none"><circle cx="128" cy="104" r="4"/><circle cx="140" cy="112" r="4"/><circle cx="134" cy="96" r="4"/><circle cx="146" cy="104" r="4"/></g>
+              <path d="M140 104 L176 88" stroke-width="6"/><path d="M146 110 L184 98" stroke-width="6"/><path d="M138 98 L170 78" stroke-width="6"/>
+              <path d="M176 88 L198 80" stroke-width="5"/><path d="M184 98 L206 92" stroke-width="5"/><path d="M170 78 L190 68" stroke-width="5"/>
+            </g>
+          </defs>
+          <!-- 1 · SEE BETTER: fuzzy to sharp -->
+          <g class="pil pil--1">
+            <rect class="pil__plate" width="296" height="176" rx="14"/>
+            <use href="#wristArt" class="pil1-img pil1-sharp"/>
+            <use href="#wristArt" class="pil1-img pil1-blur"/>
+            <circle class="pil1-ring" cx="140" cy="92" r="56"/>
+          </g>
+          <!-- 2 · SCAN FASTER: table passes accelerate, tally climbs -->
+          <g class="pil pil--2" transform="translate(328,0)">
+            <rect class="pil__plate" width="296" height="176" rx="14"/>
+            <circle cx="170" cy="88" r="46" fill="none" stroke="#dfe6ff" stroke-width="6"/>
+            <circle cx="170" cy="88" r="34" fill="none" stroke="#dfe6ff" stroke-width="2" opacity=".45"/>
+            <g class="pil2-table"><rect x="-60" y="84" width="120" height="9" rx="4.5" fill="#dfe6ff"/><circle cx="-62" cy="76" r="7" fill="#dfe6ff"/></g>
+            <g stroke="#5fd0d8" stroke-width="3" stroke-linecap="round">
+              <line class="pil2-t1" x1="238" y1="76" x2="238" y2="100"/>
+              <line class="pil2-t2" x1="250" y1="76" x2="250" y2="100"/>
+              <line class="pil2-t3" x1="262" y1="76" x2="262" y2="100"/>
+            </g>
+          </g>
+          <!-- 3 · PREPARE BETTER: six-tick cue, then the face relaxes -->
+          <g class="pil pil--3" transform="translate(656,0)">
+            <rect class="pil__plate" width="296" height="176" rx="14"/>
+            <rect class="pil3-cool" width="296" height="176" rx="14" fill="#33414f" opacity=".12"/>
+            <rect class="pil3-warm" width="296" height="176" rx="14" fill="#5fd0d8" opacity="0"/>
+            <g class="pil3-neutral" stroke="#dfe6ff" stroke-linecap="round" fill="none">
+              <circle cx="118" cy="96" r="38" stroke-width="3"/>
+              <path d="M96 88 L110 88" stroke-width="3"/><path d="M126 88 L140 88" stroke-width="3"/>
+              <path d="M96 76 L110 72" stroke-width="2.5" opacity=".8"/><path d="M126 72 L140 76" stroke-width="2.5" opacity=".8"/>
+              <path d="M102 116 L134 116" stroke-width="3"/>
+            </g>
+            <g class="pil3-calm" stroke="#dfe6ff" stroke-linecap="round" fill="none">
+              <circle cx="118" cy="96" r="38" stroke-width="3"/>
+              <path d="M96 88 Q103 82 110 88" stroke-width="3"/><path d="M126 88 Q133 82 140 88" stroke-width="3"/>
+              <path d="M102 112 Q118 128 134 112" stroke-width="3"/>
+            </g>
+            <rect class="pil3-bub" x="196" y="24" width="84" height="34" rx="9" fill="none" stroke="#dfe6ff" stroke-width="2"/>
+            <g stroke="#5fd0d8" stroke-width="2" stroke-linecap="round">
+              <line class="pil3-k1" x1="206" y1="34" x2="206" y2="48"/><line class="pil3-k2" x1="219" y1="34" x2="219" y2="48"/>
+              <line class="pil3-k3" x1="232" y1="34" x2="232" y2="48"/><line class="pil3-k4" x1="245" y1="34" x2="245" y2="48"/>
+              <line class="pil3-k5" x1="258" y1="34" x2="258" y2="48"/><line class="pil3-k6" x1="271" y1="34" x2="271" y2="48"/>
+            </g>
+          </g>
+          <!-- 4 · DETECT EARLIER: reticle locks the nodule ahead of the clinical marker -->
+          <g class="pil pil--4" transform="translate(984,0)">
+            <rect class="pil__plate" width="296" height="176" rx="14"/>
+            <g stroke="#dfe6ff" fill="none" stroke-linecap="round">
+              <path d="M96 28 Q74 70 84 128" stroke-width="3" opacity=".8"/><path d="M160 28 Q182 70 172 128" stroke-width="3" opacity=".8"/>
+              <path d="M88 62 Q128 50 168 62" stroke-width="2.5" opacity=".6"/><path d="M86 84 Q128 72 170 84" stroke-width="2.5" opacity=".6"/><path d="M88 106 Q128 96 168 106" stroke-width="2.5" opacity=".6"/>
+            </g>
+            <circle cx="132" cy="84" r="5" fill="#dfe6ff" opacity=".55"/>
+            <circle class="pil4-ring" cx="132" cy="84" r="16" fill="none" stroke="#5fd0d8" stroke-width="2"/>
+            <g class="pil4-brk" stroke="#5fd0d8" stroke-width="2" fill="none" stroke-linecap="round">
+              <path d="M112 72 V64 H120"/><path d="M152 72 V64 H144"/><path d="M112 96 V104 H120"/><path d="M152 96 V104 H144"/>
+            </g>
+            <g class="pil4-tag"><rect x="156" y="46" width="62" height="20" rx="5" fill="none" stroke="#5fd0d8" stroke-width="1.5"/><text x="187" y="60" fill="#5fd0d8" font-size="12" text-anchor="middle">day 0</text></g>
+            <line x1="64" y1="150" x2="232" y2="150" stroke="#dfe6ff" stroke-width="2" opacity=".22"/>
+            <line class="pil4-tc" x1="120" y1="142" x2="120" y2="158" stroke="#5fd0d8" stroke-width="3"/>
+            <line class="pil4-tg" x1="200" y1="142" x2="200" y2="158" stroke="#dfe6ff" stroke-width="3" opacity=".4"/>
+          </g>
+        </svg>
       </div>
     </section>
 
