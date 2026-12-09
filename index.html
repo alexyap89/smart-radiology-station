@@ -4,7 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Smart Radiology — Is there a fracture?</title>
-<link rel="stylesheet" href="styles.css?v=20261116223637">
+<link rel="stylesheet" href="styles.css?v=20261208256000">
+<script type="importmap">
+{"imports":{"three":"./assets/vendor/three.module.js","cannon-es":"./assets/vendor/cannon-es.js"}}
+</script>
 </head>
 <body>
 
@@ -18,7 +21,9 @@
     </div>
     <nav class="steps" aria-label="Progress">
       <button class="steps__item" type="button" data-pip="opening" data-go="opening"><i></i><span class="lbl-full">smart radiology</span><span class="lbl-short">open</span></button>
-      <button class="steps__item" type="button" data-pip="attract" data-go="attract"><i></i><span class="lbl-full">introduction</span><span class="lbl-short">intro</span></button>
+      <button class="steps__item" type="button" data-pip="dept" data-go="dept"><i></i><span class="lbl-full">department</span><span class="lbl-short">dept</span></button>
+      <button class="steps__item" type="button" data-pip="field" data-go="field"><i></i><span class="lbl-full">the field</span><span class="lbl-short">field</span></button>
+      <button class="steps__item" type="button" data-pip="attract" data-go="attract"><i></i><span class="lbl-full">the four programmes</span><span class="lbl-short">programmes</span></button>
             <button class="steps__item" type="button" data-pip="cases" data-go="cases"><i></i><span class="lbl-full">the two cases</span><span class="lbl-short">cases</span></button>
       <button class="steps__item" type="button" data-pip="quiz" data-go="quiz"><i></i><b>1</b><span class="lbl-full">RbFracture films</span><span class="lbl-short">films</span></button>
       <button class="steps__item" type="button" data-pip="pos" data-go="pos"><i></i><b>1</b><span class="lbl-full">CT + 3D model</span><span class="lbl-short">CT</span></button>
@@ -47,10 +52,13 @@
 
     <!-- ============ -2. OPENING TITLE (holds for the opening speech) ============ -->
     <section class="screen screen--opening" id="s-opening" aria-labelledby="opening-title">
+      <canvas id="introCanvas" aria-hidden="true"></canvas>
+      <div class="intro-scrim" aria-hidden="true"></div>
+      <div id="introLabels" aria-hidden="true"></div>
+      <p class="intro-hint" aria-hidden="true">drag to orbit &middot; double-click to fracture the specimen</p>
       <div class="opening">
         <p class="opening__kicker">Department of Radiology</p>
         <h1 class="opening__title" id="opening-title">Smart Radiology</h1>
-        <p class="opening__sub">More out of every scan, so patients are treated better and faster.</p>
         <ol class="opening__motif" aria-hidden="true">
           <li><i></i><b>Detect earlier</b></li>
           <li><i></i><b>See better</b></li>
@@ -63,9 +71,49 @@
     <!-- ============ -1. TRANSITION LINE (one beat, said large) ============ -->
     <section class="screen screen--transition" id="s-transition" aria-labelledby="transition-line">
       <div class="transition">
-        <p class="transition__line" id="transition-line">To treat patients better and faster,<br>we have to image them<br>better and faster.</p>
+        <p class="transition__line" id="transition-line">To treat patients better and faster,<br>we have to image them better and faster:<br>see better &middot; scan faster &middot; prepare better &middot; detect earlier.</p>
       </div>
     </section>
+
+    <!-- ============ 0b. THE DEPARTMENT ============ -->
+    <section class="screen" id="s-dept" aria-labelledby="dept-title">
+      <div class="col col--wide dept-page">
+        <p class="stepmark">The department · where most decisions begin</p>
+        <h2 class="h2 h2--tight" id="dept-title">Six modalities. Three carry the load.</h2>
+        <div class="dept">
+          <div class="dept__card dept__card--load"><b>X-ray</b><span>the front door</span><i>carries the load</i></div>
+          <div class="dept__card dept__card--load"><b>CT</b><span>emergency, trauma, cancer</span><i>carries the load</i></div>
+          <div class="dept__card dept__card--load"><b>MRI</b><span>soft tissue, first scans</span><i>carries the load</i></div>
+          <div class="dept__card"><b>Ultrasound</b><span>bedside and clinic</span></div>
+          <div class="dept__card"><b>Nuclear medicine</b><span>function and therapy</span></div>
+          <div class="dept__card"><b>Bone densitometry</b><span>fragility</span></div>
+        </div>
+        <p class="dept__line">Demand grows faster than scanners, radiographers and radiologists — waits for CT and MRI can run to three or four months.</p>
+        <p class="dept__line dept__line--dim">Smart Radiology accelerates that same load with AI, workflow redesign and automation — more imaging, and faster diagnosis, out of the capacity we already have.</p>
+      </div>
+    </section>
+
+    <!-- ============ -0.5. THE FIELD (landscape beat — one screen, graphic waffle) ============ -->
+    <section class="screen screen--field" id="s-field" aria-labelledby="field-title">
+      <div class="col col--wide field">
+        <p class="stepmark">Smart Radiology · the field</p>
+        <h2 class="h2 field__h" id="field-title">AI in radiology is no longer a research story.</h2>
+        <div class="field__body">
+          <div class="field__waffle" role="img"
+               aria-label="Waffle chart of one hundred cells, seventy-five lit: radiology is roughly three-quarters of FDA-authorised AI-enabled devices."></div>
+          <div class="field__side">
+            <p class="field__stat"><b>≈ ¾</b><span>of FDA-authorised AI devices are radiology</span></p>
+            <ul class="field__list">
+              <li><b>Deployed at scale</b><span>stroke · ICH · PE · fracture triage · reconstruction · worklists</span></li>
+              <li><b>The gap</b><span>accuracy proven — outcomes not yet</span></li>
+              <li><b>Next</b><span>foundation models · generative AI — regulation still being written</span></li>
+            </ul>
+            <p class="field__src">FDA AI-enabled device list, Sept 2026 · JAMA Network Open systematic review, 2025</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
 
     <!-- ============ 0. ATTRACT ============ -->
     <section class="screen screen--attract" id="s-attract" aria-labelledby="attract-title">
@@ -106,11 +154,11 @@
 
         <div class="pair cases__pair">
           <figure class="pair__fig">
-            <img src="assets/img/patient-a.jpg?v=20261116223637" alt="A man in his seventies sits up in a hospital bed, his right knee bandaged, explaining it to the radiographer.">
+            <video class="case-clip" src="assets/videos/patient-a-lim-distress.mp4?v=20261118120000" poster="assets/videos/patient-a-lim-distress.jpg?v=20261118120000" muted loop playsinline preload="auto" aria-label="Mr Lim in his hospital bed, right knee bandaged, wincing slightly in discomfort."></video>
             <figcaption><b>Mr Lim</b>Falls at home at three in the morning. He cannot stand on his right knee.</figcaption>
           </figure>
           <figure class="pair__fig">
-            <img src="assets/img/patient-b-waiting.jpg?v=20261116223637" alt="An elderly woman in the MRI waiting area, a radiographer showing her the scanner room on a phone.">
+            <video class="case-clip" src="assets/videos/patient-b-tan-anxious.mp4?v=20261118120000" poster="assets/videos/patient-b-tan-anxious.jpg?v=20261118120000" muted loop playsinline preload="auto" aria-label="Ms Tan in the MRI waiting area, anxious, patting her chest while a radiographer shows her the scanner room on a phone."></video>
             <figcaption><b>Ms Tan</b>A lump in her neck that has to be imaged. She is claustrophobic and speaks only Hokkien.</figcaption>
           </figure>
         </div>
@@ -203,7 +251,7 @@
       </div>
     </section>
 
-    <!-- ============ 2. SCENARIO A — CASE 1 ============ -->
+
     <section class="screen" id="s-pos" aria-labelledby="pos-title">
       <div class="split">
         <div class="col">
@@ -530,7 +578,7 @@
       </div>
     </section>
 
-    <!-- ============ 6. TAKEAWAY ============ -->
+
     <section class="screen" id="s-takeaway" aria-labelledby="tk-title">
       <div class="col col--wide tkpage">
         <p class="stepmark">Smart Radiology · from strategy to impact</p>
@@ -586,6 +634,29 @@
       </div>
     </section>
 
+    <!-- ============ 12. THANK YOU ============ -->
+    <section class="screen" id="s-thanks" aria-labelledby="thanks-title">
+      <div class="col col--wide thanks">
+        <p class="stepmark">Smart Radiology · thank you</p>
+        <h2 class="h2 thanks__h" id="thanks-title">Thank you very much.</h2>
+        <p class="lede thanks__lede">Mr Lim knew why his knee needed no guesswork. Ms Tan got through a scan she was afraid of. That is the whole point of the department investing in this.</p>
+
+        <div class="pair thanks__pair">
+          <figure class="pair__fig">
+            <video class="case-clip" src="assets/videos/patient-a-lim-thumbs.mp4?v=20261118160000" poster="assets/videos/patient-a-lim-thumbs.jpg?v=20261118160000" muted loop playsinline preload="auto" aria-label="Mr Lim, treated and reassured, giving a thumbs up from his hospital bed."></video>
+            <figcaption><b>Mr Lim</b>Fracture confirmed in minutes. Treated the same night.</figcaption>
+          </figure>
+          <figure class="pair__fig">
+            <video class="case-clip" src="assets/videos/patient-b-tan-thumbs.mp4?v=20261118160000" poster="assets/videos/patient-b-tan-thumbs.jpg?v=20261118160000" muted loop playsinline preload="auto" aria-label="Ms Tan, calm after her scan, with a radiographer giving her a thumbs up."></video>
+            <figcaption><b>Ms Tan</b>Prepared in Hokkien. Scanned without sedation.</figcaption>
+          </figure>
+        </div>
+
+        <p class="thanks__sig">Questions welcome.</p>
+      </div>
+    </section>
+
+
   </main>
 
   <div class="toast" id="toast" hidden>
@@ -635,6 +706,7 @@
 </div>
 
 <script src="assets/models/tibia-fracture.js?v=20261116223637"></script>
-<script src="app.js?v=20261116223637"></script>
+<script src="app.js?v=20261208252000"></script>
+<script type="module" src="assets/intro3d.js?v=20261208256000"></script>
 </body>
 </html>

@@ -1,0 +1,7 @@
+Smart Radiology — board deck, offline folder build
+
+Open index.html in a browser (double-click). Space advances, ← goes back.
+The Appendix tab (top right) or the A key opens the other tools and the key numbers.
+Nothing loads from the internet: every image, clip and model is inside this folder.
+
+Source of truth: PRESENTER-SCRIPT.md and BOARD-SCRIPT-VETTED.md in the main repo.

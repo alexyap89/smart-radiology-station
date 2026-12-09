@@ -2,9 +2,11 @@
 """
 serve-board.py — serve the board deck on loopback and the Tailnet.
 
-    python3 serve-board.py                       # loopback + Tailscale
-    python3 serve-board.py --host 127.0.0.1      # loopback only
-    python3 serve-board.py --host tailscale      # Tailnet address only
+    python3 serve-board.py                       # loopback (bind)
+    tailscale serve --bg --http=80 http://127.0.0.1:8123   # the tailnet URL
+
+Binding the Tailnet address directly does not work on this Mac (connections to
+your own 100.x address are reset), so the tailnet path is proxied by tailscaled.
     python3 serve-board.py --port 9000
 
 --host takes a comma-separated list; "tailscale" resolves to this machine's
@@ -80,7 +82,7 @@ def serve(host, port):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--host", default="127.0.0.1,tailscale",
+    ap.add_argument("--host", default="127.0.0.1",
                     help='comma list; "tailscale" resolves to the Tailnet address')
     ap.add_argument("--port", type=int, default=8123)
     args = ap.parse_args()

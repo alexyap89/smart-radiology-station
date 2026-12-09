@@ -14,7 +14,7 @@
   // The main walk ends on the summary and HOLDS there. The appendix screens
   // (tools, key numbers) are outside ORDER: reachable by the Appendix tab,
   // by pressing A, or by ?appendix=1.
-  var MAIN_ORDER = ["opening", "transition", "attract", "cases", "quiz", "pos", "lab", "see", "move", "two", "speed", "takeaway"];
+  var MAIN_ORDER = ["opening", "transition", "dept", "field", "attract", "cases", "quiz", "pos", "lab", "see", "move", "two", "speed", "takeaway", "thanks"];
   var APPENDIX_ORDER = ["tools", "keynums"];
   var ORDER = MAIN_ORDER.slice();
 
@@ -113,6 +113,7 @@
         tools:["", ""],
         keynums:["", ""],
         takeaway:["", "What the four programmes can prove"],
+        dept:  ["", "The department · six modalities, three carry the load"],
         attract:["", ""]
       };
       var entry = map[name] || ["", ""];
@@ -128,6 +129,7 @@
     if (heading) announce(heading.textContent.replace(/\s+/g, " ").trim());
 
     if (name === "lab") startLabRotation(); else stopLabRotation();
+    if (window.Intro3D) { if (name === "opening") window.Intro3D.start(); else window.Intro3D.stop(); }
     if (name === "pos") startModel();
     if (name === "takeaway") {
       var answered = Object.keys(state.answered).length;
@@ -715,6 +717,31 @@
         if (!v.getAttribute("src") && v.getAttribute("data-src")) v.setAttribute("src", v.getAttribute("data-src"));
         if (v.play) v.play().catch(function () {});
       } else if (v.pause) { v.pause(); }
+    });
+  }
+
+  /* Patient clips (Mr Lim, Ms Tan): gentle loop while on screen. These are the
+     generated i2v loops added 2026-11-18; they honour prefers-reduced-motion by
+     leaving the poster still in place. */
+  function wirePatientClips() {
+    var clips = qsa("video.case-clip");
+    if (!clips.length) return;
+    if (reduced()) return;
+    clips.forEach(function (v) {
+      v.muted = true;
+      var kick = function () {
+        var p = v.play && v.play();
+        if (p && p.catch) p.catch(function () {});
+      };
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { kick(); } else if (v.pause) { v.pause(); }
+          });
+        }, { threshold: 0.2 }).observe(v);
+      } else {
+        kick();
+      }
     });
   }
 
@@ -1364,9 +1391,26 @@
     toast("info", "Continuing — a display element failed to load.", 2200);
   });
 
+  /* FIELD waffle: 100 cells, 75 lit (≈ ¾) — built once at load so the markup
+     stays small; the fill animation is pure CSS on .is-active and restarts on
+     every re-entry. */
+  function buildWaffle() {
+    var w = qs(".field__waffle");
+    if (!w || w.childElementCount) return;
+    var html = "";
+    for (var i = 0; i < 100; i++) {
+      html += i < 75
+        ? '<i class="field__cell field__cell--on" style="--i:' + i + '"></i>'
+        : '<i class="field__cell"></i>';
+    }
+    w.innerHTML = html;
+  }
+
   renderFilm();
+  buildWaffle();
   initWindows();
   wireVideos();
+  wirePatientClips();
   wireChips();
   wireGallery();
   wireSeeGallery();
