@@ -5078,7 +5078,7 @@ h1, h2, h3, .h1, .h2, .h3 { text-wrap: balance; }
    CSS-only (transform/opacity/stroke-dashoffset); one 6s master cycle per
    plate, staggered per column so the row breathes. Reduced motion rests every
    plate at its end state. */
-.pillars { display: block; width: min(1180px, 94%); height: auto; margin: clamp(10px, 2.6vh, 26px) auto 0; }
+.pillar-plates { display: block; width: min(1180px, 94%); height: auto; margin: clamp(10px, 2.6vh, 26px) auto 0; }
 .pil__plate { fill: var(--ink-2); stroke: var(--rule); }
 .pil--2 > *, .pil--3 > *, .pil--4 > * { will-change: auto; }
 .pil--2 use, .pil--2 *, .pil--2 { }
@@ -5156,7 +5156,7 @@ h1, h2, h3, .h1, .h2, .h3 { text-wrap: balance; }
 
 /* reduced motion: rest every plate at its end state */
 @media (prefers-reduced-motion: reduce) {
-  .pillars * { animation: none !important; }
+  .pillar-plates * { animation: none !important; }
   .pil1-blur { opacity: 0; }
   .pil1-sharp { opacity: 1; }
   .pil1-ring { stroke-dashoffset: 0; }
